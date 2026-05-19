@@ -1,0 +1,449 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luxury Jewellery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"><style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:#050505;
+color:white;
+overflow-x:hidden;
+}
+
+header{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+background:rgba(0,0,0,0.85);
+backdrop-filter:blur(10px);
+z-index:1000;
+box-shadow:0 2px 20px rgba(255,215,0,0.15);
+}
+
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 8%;
+}
+
+.logo{
+font-size:32px;
+font-weight:700;
+color:#ffd700;
+letter-spacing:2px;
+text-shadow:0 0 15px #ffd700;
+}
+
+.nav-links{
+display:flex;
+gap:30px;
+list-style:none;
+}
+
+.nav-links a{
+text-decoration:none;
+color:white;
+font-weight:500;
+transition:0.4s;
+}
+
+.nav-links a:hover{
+color:#ffd700;
+}
+
+.hero{
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+padding:140px 8% 80px;
+background:linear-gradient(rgba(0,0,0,0.65),rgba(0,0,0,0.75)),url('https://images.unsplash.com/photo-1617038220319-276d3cfab638?q=80&w=1400&auto=format&fit=crop');
+background-size:cover;
+background-position:center;
+position:relative;
+}
+
+.hero::before{
+content:'';
+position:absolute;
+width:350px;
+height:350px;
+background:#ffd70033;
+filter:blur(100px);
+border-radius:50%;
+top:100px;
+right:-100px;
+animation:float 5s infinite ease-in-out;
+}
+
+.hero-content{
+position:relative;
+z-index:2;
+animation:fadeUp 1.2s ease;
+}
+
+.hero h1{
+font-size:72px;
+line-height:1.1;
+margin-bottom:25px;
+}
+
+.hero h1 span{
+color:#ffd700;
+text-shadow:0 0 20px #ffd700;
+animation:glow 3s infinite alternate;
+}
+
+.hero p{
+font-size:20px;
+color:#ddd;
+max-width:750px;
+margin:auto;
+margin-bottom:40px;
+}
+
+.btn{
+display:inline-block;
+padding:16px 38px;
+background:#ffd700;
+color:black;
+font-weight:700;
+border-radius:40px;
+text-decoration:none;
+transition:0.4s;
+box-shadow:0 0 25px #ffd70080;
+}
+
+.btn:hover{
+transform:translateY(-5px) scale(1.05);
+background:white;
+}
+
+.section-title{
+font-size:56px;
+text-align:center;
+margin-bottom:15px;
+color:#ffd700;
+text-shadow:0 0 15px #ffd700;
+}
+
+.section-subtitle{
+text-align:center;
+color:#bbb;
+margin-bottom:60px;
+font-size:18px;
+}
+
+.products{
+padding:90px 8%;
+background:#0b0b0b;
+}
+
+.product-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:30px;
+}
+
+.card{
+background:rgba(255,255,255,0.05);
+border:1px solid rgba(255,215,0,0.2);
+border-radius:25px;
+overflow:hidden;
+transition:0.5s;
+backdrop-filter:blur(10px);
+box-shadow:0 10px 25px rgba(0,0,0,0.4);
+}
+
+.card:hover{
+transform:translateY(-12px);
+box-shadow:0 0 35px rgba(255,215,0,0.35);
+}
+
+.card img{
+width:100%;
+height:320px;
+object-fit:cover;
+transition:0.5s;
+}
+
+.card:hover img{
+transform:scale(1.08);
+}
+
+.card-content{
+padding:25px;
+}
+
+.card-content h3{
+font-size:30px;
+margin-bottom:12px;
+}
+
+.price{
+font-size:34px;
+font-weight:700;
+color:#ffd700;
+margin-bottom:12px;
+}
+
+.card-content p{
+color:#ccc;
+margin-bottom:20px;
+line-height:1.7;
+}
+
+.gallery{
+padding:90px 8%;
+background:#050505;
+}
+
+.gallery-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+}
+
+.gallery-grid img{
+width:100%;
+height:300px;
+object-fit:cover;
+border-radius:22px;
+transition:0.5s;
+box-shadow:0 10px 20px rgba(0,0,0,0.4);
+}
+
+.gallery-grid img:hover{
+transform:scale(1.05);
+box-shadow:0 0 30px rgba(255,215,0,0.35);
+}
+
+.about{
+padding:100px 8%;
+text-align:center;
+background:linear-gradient(to right,#0a0a0a,#131313);
+}
+
+.about p{
+max-width:900px;
+margin:auto;
+line-height:2;
+font-size:18px;
+color:#ddd;
+}
+
+.contact{
+padding:90px 8%;
+background:#0b0b0b;
+}
+
+form{
+max-width:750px;
+margin:auto;
+display:flex;
+flex-direction:column;
+gap:20px;
+}
+
+input,textarea{
+padding:18px;
+background:rgba(255,255,255,0.08);
+border:none;
+outline:none;
+border-radius:15px;
+color:white;
+font-size:16px;
+}
+
+textarea{
+height:180px;
+resize:none;
+}
+
+footer{
+background:black;
+text-align:center;
+padding:30px;
+color:#aaa;
+}
+
+.whatsapp{
+position:fixed;
+bottom:25px;
+right:25px;
+width:78px;
+height:78px;
+background:#25d366;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:42px;
+text-decoration:none;
+box-shadow:0 0 35px #25d366;
+z-index:999;
+animation:float 3s infinite;
+}
+
+.reveal{
+opacity:0;
+transform:translateY(70px);
+transition:1s;
+}
+
+.reveal.active{
+opacity:1;
+transform:translateY(0);
+}
+
+@keyframes glow{
+from{
+text-shadow:0 0 10px #ffd700;
+}
+
+to{
+text-shadow:0 0 30px #ffd700,0 0 60px #ffd700;
+}
+}
+
+@keyframes float{
+0%{transform:translateY(0px);}
+50%{transform:translateY(-15px);}
+100%{transform:translateY(0px);}
+}
+
+@keyframes fadeUp{
+from{
+opacity:0;
+transform:translateY(50px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+@media(max-width:900px){
+.hero h1{
+font-size:48px;
+}
+
+.nav-links{
+display:none;
+}
+
+.section-title{
+font-size:42px;
+}
+}
+</style></head>
+<body><header>
+<nav>
+<div class="logo">LUXE JEWELS</div><ul class="nav-links">
+<li><a href="#home">Home</a></li>
+<li><a href="#products">Collections</a></li>
+<li><a href="#gallery">Gallery</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+</header><section class="hero" id="home">
+<div class="hero-content">
+<h1>Luxury Jewellery <span>Collection</span></h1>
+<p>
+Discover handcrafted diamond rings, necklaces, bracelets, and premium jewellery designed for elegance and luxury.
+</p>
+<a href="#products" class="btn">Explore Collection</a>
+</div>
+</section><section class="products reveal" id="products">
+<h2 class="section-title">Featured Jewellery</h2>
+<p class="section-subtitle">Exclusive luxury designs for every occasion</p><div class="product-grid"><div class="card">
+<img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?q=80&w=1200&auto=format&fit=crop">
+<div class="card-content">
+<div class="price">$2,500</div>
+<h3>Diamond Ring</h3>
+<p>Elegant diamond ring crafted with premium gold finishing and luxury design.</p>
+<a href="#contact" class="btn">Order Now</a>
+</div>
+</div><div class="card">
+<img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?q=80&w=1200&auto=format&fit=crop">
+<div class="card-content">
+<div class="price">$4,800</div>
+<h3>Gold Necklace</h3>
+<p>Beautiful handcrafted necklace with premium detailing and elegant style.</p>
+<a href="#contact" class="btn">Order Now</a>
+</div>
+</div><div class="card">
+<img src="https://images.unsplash.com/photo-1603974372039-adc49044b6bd?q=80&w=1200&auto=format&fit=crop">
+<div class="card-content">
+<div class="price">$1,950</div>
+<h3>Luxury Bracelet</h3>
+<p>Modern bracelet collection with unique premium finishing and sparkle.</p>
+<a href="#contact" class="btn">Order Now</a>
+</div>
+</div></div>
+</section><section class="gallery reveal" id="gallery">
+<h2 class="section-title">Jewellery Gallery</h2>
+<p class="section-subtitle">Premium jewellery showcase</p><div class="gallery-grid">
+<img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?q=80&w=1200&auto=format&fit=crop">
+<img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?q=80&w=1200&auto=format&fit=crop">
+<img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?q=80&w=1200&auto=format&fit=crop">
+<img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?q=80&w=1200&auto=format&fit=crop">
+</div>
+</section><section class="about reveal" id="about">
+<h2 class="section-title">About Us</h2>
+<p>
+We create luxury jewellery collections with premium craftsmanship and elegant modern designs. Our jewellery combines beauty, style, and timeless luxury for every special moment.
+</p>
+</section><section class="contact reveal" id="contact">
+<h2 class="section-title">Contact Us</h2>
+<p class="section-subtitle">Order your luxury jewellery today</p><form id="contactForm">
+<input type="text" placeholder="Your Name" required>
+<input type="email" placeholder="Your Email" required>
+<textarea placeholder="Write your message"></textarea>
+<button class="btn" type="submit">Send Message</button>
+</form>
+</section><footer>
+<p>© 2026 Luxe Jewels | All Rights Reserved</p>
+</footer><a href="#" class="whatsapp">💬</a>
+
+<script>
+
+const reveals = document.querySelectorAll('.reveal');
+
+window.addEventListener('scroll',()=>{
+reveals.forEach((element)=>{
+const windowHeight = window.innerHeight;
+const revealTop = element.getBoundingClientRect().top;
+const revealPoint = 120;
+
+if(revealTop < windowHeight - revealPoint){
+element.classList.add('active');
+}
+})
+})
+
+const form = document.getElementById('contactForm');
+
+form.addEventListener('submit',(e)=>{
+e.preventDefault();
+alert('Message Sent Successfully!');
+form.reset();
+})
+
+</script></body>
+</html>
